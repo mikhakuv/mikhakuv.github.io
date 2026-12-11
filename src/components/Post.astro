@@ -1,0 +1,38 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import 'katex/dist/katex.min.css';
+
+interface Props {
+  entry: CollectionEntry<'works' | 'blog'>;
+  expanded?: boolean;
+}
+
+const { entry, expanded = false } = Astro.props;
+const { Content } = await render(entry);
+const dateLabel = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+}).format(entry.data.date);
+---
+
+<article class:list={['post', { 'blog-post': entry.collection === 'blog' }]}>
+  {entry.collection === 'blog' ? (
+    <details open={expanded}>
+      <summary>
+        <h3>
+          {entry.data.title}
+          <time class="post-date" datetime={entry.data.date.toISOString().slice(0, 10)}>{dateLabel}</time>
+        </h3>
+      </summary>
+      <div class="post-body"><Content /></div>
+    </details>
+  ) : (
+    <>
+      <h3>{entry.data.title}</h3>
+      <p class="post-date"><time datetime={entry.data.date.toISOString().slice(0, 10)}>{dateLabel}</time></p>
+      <div class="post-body"><Content /></div>
+    </>
+  )}
+</article>

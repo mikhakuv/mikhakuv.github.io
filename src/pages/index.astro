@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import Post from '../components/Post.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const recentWorks = (await getCollection('works'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<Layout page="home">
+  <section aria-labelledby="profile-heading">
+    <h2 id="profile-heading">Profile</h2>
+    <p>I am a graduate student in the Department of Computer Science at Tsinghua University, interested in AI4Physics. My recent research lies in the application of neural PDE solvers to various problems in nonlinear optics and general relativity.</p>
+    <p>CV (as of Dec 2026) <a href={`${base}/cv.pdf`}>[PDF]</a></p>
+  </section>
+
+  <section aria-labelledby="links-heading">
+    <h2 id="links-heading">Links</h2>
+    <table aria-labelledby="links-heading">
+      <tbody>
+        <tr>
+          <th scope="row">Email</th>
+          <td>kuvakin.ms[at]phystech.edu</td>
+        </tr>
+        <tr>
+          <th scope="row">LinkedIn</th>
+          <td><a href="https://www.linkedin.com/in/mikhail-kuvakin-941782384/">[link]</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Google Scholar</th>
+          <td><a href="https://scholar.google.ru/citations?user=KuDH5ogAAAAJ&amp;hl=ru&amp;oi=ao">[link]</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="works-heading">
+    <h2 id="works-heading">Recent works</h2>
+    {recentWorks.map((entry) => <Post entry={entry} />)}
+  </section>
+</Layout>

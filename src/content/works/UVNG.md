@@ -1,0 +1,6 @@
+---
+title: "Solving ill-posed PDEs with sequential-in-time neural solvers"
+date: "2026-12-01"
+---
+
+Ill-posed PDEs pose a particular challenge for numerical methods, as they can amplify high-frequency errors introduced by numerical approximations until these errors overwhelm the evolution. Common approaches include restricting the solution space or modifying the equations (eg by introducing dissipation) with hope to maintain same physics while avoiding uncontrollable growth of high-frequency modes. Our [work](https://arxiv.org/abs/2611.39241) approaches this problem from the perspective of neural PDE solvers, introducing regularization into the optimization problem. By making updates that generate new high-frequency structures less favorable, our approach resembles methods that restrict the solution space, but imposes a soft adjustable penalty rather than a hard restriction. Under simplifying assumptions, we also establish a connection between the proposed method and a modification of the equations by a solution-dependent dissipation. Hopefully, these results will help future applications of neural PDE solvers in fields where ill-posed evolution presents a serious obstacle, including those arising in extensions of general relativity.

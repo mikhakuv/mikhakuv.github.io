@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  page: 'home' | 'blog' | 'misc';
+}
+
+const { page } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const title = page === 'home' ? 'Mikhail Kuvakin' : `${page === 'blog' ? 'Blog' : 'Misc'} — Mikhail Kuvakin`;
+const navigation = [
+  { name: 'home', href: `${base}/` },
+  { name: 'blog', href: `${base}/blog/` },
+  { name: 'misc', href: `${base}/misc/` },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Mikhail Kuvakin, graduate student at Tsinghua University interested in AI4Physics and neural PDE solvers." />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header>
+      <h1>Mikhail Kuvakin</h1>
+      <nav aria-label="Main navigation">
+        {navigation.map(({ name, href }) => (
+          <a href={href} aria-current={page === name ? 'page' : undefined}>{name}</a>
+        ))}
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+  </body>
+</html>
